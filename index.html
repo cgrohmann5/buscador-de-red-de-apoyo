@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Red de Apoyo: buscador web para orientar a personas en situación de calle hacia recursos disponibles por ciudad y tipo de necesidad." />
+  <title>Red de Apoyo | Nadie está solo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#buscador">Saltar al buscador</a>
+
+  <header class="site-header" id="inicio">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand__icon" aria-hidden="true">♡</span>
+        <span>
+          <strong>Red de Apoyo</strong>
+          <small>Nadie está solo</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#contacto">Contacto</a>
+        <button class="btn btn--primary btn--small" data-go-search>Buscar ayuda</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-pad" aria-labelledby="hero-title">
+      <div class="hero__content reveal">
+        <span class="eyebrow">Orientación social rápida y cercana</span>
+        <h1 id="hero-title">Encuentra apoyo cerca de ti</h1>
+        <p>
+          Conectamos a personas en situación de calle con refugio, alimentación, salud,
+          higiene, apoyo social, ropa y oportunidades de trabajo según la ciudad donde se encuentren.
+        </p>
+
+        <div class="hero__badges" aria-label="Tipos de ayuda disponibles">
+          <span><i>🏠</i> Refugio seguro</span>
+          <span><i>🍽️</i> Alimentación</span>
+          <span><i>❤️</i> Salud y bienestar</span>
+          <span><i>🚿</i> Higiene</span>
+          <span><i>🧥</i> Ropa y abrigo</span>
+          <span><i>💼</i> Empleo y trabajo</span>
+        </div>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary" data-go-search>Buscar ayuda ahora <span aria-hidden="true">→</span></button>
+          <a class="btn btn--ghost" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+
+        <p class="urgent-line">☎ ¿Necesitas ayuda urgente? En Chile puedes llamar al <strong>800 104 777, opción 0</strong>.</p>
+      </div>
+
+      <div class="hero__visual reveal" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud cloud--one"></div>
+        <div class="cloud cloud--two"></div>
+        <div class="hills">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="bench"></div>
+        <div class="person"></div>
+        <div class="lamp"></div>
+        <div class="ground"></div>
+      </div>
+    </section>
+
+    <section class="service-strip section-pad" id="servicios" aria-labelledby="servicios-title">
+      <div class="section-title reveal">
+        <span class="eyebrow">Elige una red de apoyo</span>
+        <h2 id="servicios-title">Servicios disponibles por necesidad</h2>
+        <p>Selecciona una categoría y la página te llevará directamente al buscador con esa ayuda priorizada.</p>
+      </div>
+
+      <div class="service-grid" id="homeServiceGrid"></div>
+    </section>
+
+    <section class="finder section-pad" id="buscador" aria-labelledby="finder-title">
+      <div class="section-title reveal">
+        <span class="eyebrow">Buscador guiado</span>
+        <h2 id="finder-title">Buscador de Red de Apoyo</h2>
+        <p>Ingresa tus datos básicos, dinos qué necesitas y revisa opciones cercanas en lista y mapa.</p>
+      </div>
+
+      <div class="progress" role="list" aria-label="Progreso del buscador">
+        <div class="progress__item active" data-progress="1" role="listitem"><span>1</span> Tus datos</div>
+        <div class="progress__line"></div>
+        <div class="progress__item" data-progress="2" role="listitem"><span>2</span> ¿Qué necesitas?</div>
+        <div class="progress__line"></div>
+        <div class="progress__item" data-progress="3" role="listitem"><span>3</span> Resultados</div>
+      </div>
+
+      <div class="finder-shell">
+        <section class="step step--active" data-step="1" aria-labelledby="step1-title">
+          <div class="form-card reveal">
+            <div>
+              <span class="step-label">Paso 1</span>
+              <h3 id="step1-title">Cuéntanos sobre ti</h3>
+              <p>Usaremos esta información solo para ordenar mejor los resultados.</p>
+            </div>
+
+            <form id="userForm" novalidate>
+              <div class="field">
+                <label for="name">Nombre y apellidos</label>
+                <input id="name" name="name" type="text" placeholder="Ej: Juan Pérez" autocomplete="name" />
+                <small class="field-error" data-error="name"></small>
+              </div>
+
+              <div class="field">
+                <label for="age">Edad</label>
+                <input id="age" name="age" type="number" min="0" max="120" placeholder="Ej: 45" inputmode="numeric" />
+                <small class="field-error" data-error="age"></small>
+              </div>
+
+              <div class="field">
+                <label for="phone">Teléfono o contacto <span>(opcional)</span></label>
+                <input id="phone" name="phone" type="tel" placeholder="Ej: +56 9 1234 5678" autocomplete="tel" />
+              </div>
+
+              <div class="field">
+                <label for="city">Ciudad en la que te encuentras</label>
+                <select id="city" name="city" required></select>
+                <small class="field-error" data-error="city"></small>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="privacy" />
+                <span>Acepto que esta información se use solo para mostrar servicios cercanos.</span>
+              </label>
+              <small class="field-error" data-error="privacy"></small>
+
+              <button class="btn btn--primary btn--full" type="submit">Continuar <span aria-hidden="true">→</span></button>
+            </form>
+          </div>
+
+          <aside class="trust-card reveal" aria-label="Información de privacidad">
+            <div class="trust-card__icon">🛡️</div>
+            <h3>Tu información está protegida</h3>
+            <p>No necesitas entregar datos sensibles para buscar ayuda. El teléfono es opcional.</p>
+            <span class="status-pill">🔒 Confidencial y seguro</span>
+          </aside>
+        </section>
+
+        <section class="step" data-step="2" aria-labelledby="step2-title">
+          <div class="needs-card reveal">
+            <span class="step-label">Paso 2</span>
+            <h3 id="step2-title">¿Qué tipo de ayuda necesitas?</h3>
+            <p>Puedes elegir una o más necesidades. El sistema te dirigirá a las secciones correspondientes y mostrará servicios relacionados.</p>
+
+            <div class="redirect-alert" id="redirectAlert" aria-live="polite">
+              Selecciona una o más necesidades para continuar.
+            </div>
+
+            <div class="need-grid" id="needGrid"></div>
+
+            <div class="selected-needs" id="selectedNeedsSummary" aria-live="polite">
+              Aún no has seleccionado necesidades.
+            </div>
+
+            <div class="step-actions">
+              <button class="btn btn--ghost" data-back="1" type="button">← Volver</button>
+              <button class="btn btn--primary" id="searchServicesBtn" type="button" disabled>Buscar servicios seleccionados <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="step" data-step="3" aria-labelledby="results-title">
+          <div class="results-layout reveal">
+            <div class="results-panel">
+              <div class="results-head">
+                <div>
+                  <span class="step-label">Paso 3</span>
+                  <h3 id="results-title">Resultados</h3>
+                  <p id="resultsSummary">Estos son los servicios disponibles cerca de ti.</p>
+                </div>
+                <button class="btn btn--ghost btn--small" data-back="2" type="button">Cambiar necesidad</button>
+              </div>
+
+              <div class="filter-row" aria-label="Filtros de resultados">
+                <select id="cityFilter" aria-label="Filtrar por ciudad"></select>
+                <select id="categoryFilter" aria-label="Filtrar por tipo de ayuda"></select>
+                <button class="btn btn--ghost btn--small" id="clearFiltersBtn" type="button">Limpiar</button>
+              </div>
+
+              <div class="results-list" id="resultsList" aria-live="polite"></div>
+            </div>
+
+            <aside class="map-panel" aria-label="Mapa de servicios cercanos">
+              <div class="map-toolbar">
+                <strong>Mapa de apoyo</strong>
+                <span id="mapCityLabel">Valparaíso</span>
+              </div>
+              <div class="fake-map" id="fakeMap">
+                <span class="map-label">Ubicación aproximada</span>
+              </div>
+              <article class="detail-card" id="detailCard" aria-live="polite"></article>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="how section-pad" id="como-funciona" aria-labelledby="how-title">
+      <div class="section-title reveal">
+        <span class="eyebrow">Flujo de atención</span>
+        <h2 id="how-title">La página acompaña al usuario paso a paso</h2>
+        <p>La navegación está pensada para que una persona encuentre rápidamente el recurso que necesita.</p>
+      </div>
+
+      <div class="flow-row reveal">
+        <article><span>1</span><h3>Entras al sitio</h3><p>Desde la página de inicio haces clic en “Buscar ayuda”.</p></article>
+        <article><span>2</span><h3>Indicas ciudad</h3><p>El formulario permite personalizar los resultados por ubicación.</p></article>
+        <article><span>3</span><h3>Eliges necesidades</h3><p>Las categorías seleccionadas dirigen a las secciones correspondientes.</p></article>
+        <article><span>4</span><h3>Ves opciones</h3><p>Los recursos aparecen ordenados en lista, mapa y ficha de detalle.</p></article>
+        <article><span>5</span><h3>Contactas apoyo</h3><p>La persona puede llamar, revisar horarios o guardar favoritos.</p></article>
+      </div>
+    </section>
+
+    <section class="contact section-pad" id="contacto" aria-labelledby="contact-title">
+      <div class="contact-card reveal">
+        <div>
+          <span class="eyebrow">Contacto y orientación</span>
+          <h2 id="contact-title">No estás solo: hay una red de apoyo cerca de ti</h2>
+          <p>
+            Este sitio es un prototipo funcional. Las direcciones locales deben ser verificadas con municipios,
+            SEREMI de Desarrollo Social, organizaciones ejecutoras y fuentes oficiales antes de usarlo en terreno.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn--primary" href="tel:800104777">Llamar 800 104 777</a>
+          <button class="btn btn--ghost" data-go-search>Buscar apoyo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Red de Apoyo</strong>
+      <p>Prototipo educativo y social para orientación de personas en situación de calle.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.nochedigna.cl/" target="_blank" rel="noreferrer">Programa Noche Digna</a>
+      <a href="https://www.chileseguridadesyoportunidades.gob.cl/programa-calle" target="_blank" rel="noreferrer">Programa Calle</a>
+      <a href="https://codigoazul.ministeriodesarrollosocial.gob.cl/programa-noche-digna" target="_blank" rel="noreferrer">Código Azul</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
